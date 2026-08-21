@@ -1,0 +1,35 @@
+import { useEffect, useState } from "react";
+
+function App() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    async function buscarPosts() {
+      const resposta = await fetch(
+        "https://jsonplaceholder.typicode.com/posts"
+      );
+
+      const dados = await resposta.json();
+
+      setPosts(dados.slice(0, 10));
+    }
+
+    buscarPosts();
+  }, []);
+
+  return (
+    <div>
+      <h1>Exercício 1 - Posts</h1>
+
+      <ul>
+        {posts.map((post) => (
+          <li key={post.id}>
+            {post.id} - {post.title}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
