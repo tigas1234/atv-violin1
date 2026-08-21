@@ -1,33 +1,19 @@
 import { useEffect, useState } from "react";
+import ListaUsuarios from "./ListaUsuarios";
 
 function App() {
-  const [usuario, setUsuario] = useState(null);
+  const [usuarios, setUsuarios] = useState([]);
 
   useEffect(() => {
-    async function buscarUsuario() {
-      const resposta = await fetch(
-        "https://reqres.in/api/users/5"
-      );
-
-      const dados = await resposta.json();
-
-      setUsuario(dados.data);
-    }
-
-    buscarUsuario();
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) => res.json())
+      .then((data) => setUsuarios(data));
   }, []);
-
-  if (usuario === null) {
-    return <h1>Carregando...</h1>;
-  }
 
   return (
     <div>
-      <h1>
-        {usuario.first_name} {usuario.last_name}
-      </h1>
-
-      <p>{usuario.email}</p>
+      <h1>Usuários</h1>
+      <ListaUsuarios usuarios={usuarios} />
     </div>
   );
 }
