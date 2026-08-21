@@ -1,30 +1,30 @@
 import { useEffect, useState } from "react";
 
 function App() {
-  const [posts, setPosts] = useState([]);
+  const [comentarios, setComentarios] = useState([]);
 
   useEffect(() => {
-    async function buscarPosts() {
+    async function buscarComentarios() {
       const resposta = await fetch(
-        "https://jsonplaceholder.typicode.com/posts"
+        "https://jsonplaceholder.typicode.com/comments?postId=1"
       );
 
       const dados = await resposta.json();
 
-      setPosts(dados.slice(0, 10));
+      setComentarios(dados);
     }
 
-    buscarPosts();
+    buscarComentarios();
   }, []);
 
   return (
     <div>
-      <h1>Exercício 1 - Posts</h1>
+      <h1>Exercício 2 - Comentários</h1>
 
       <ul>
-        {posts.map((post) => (
-          <li key={post.id}>
-            {post.id} - {post.title}
+        {comentarios.map((comentario) => (
+          <li key={comentario.id}>
+            <strong>{comentario.name}</strong> - {comentario.email}
           </li>
         ))}
       </ul>
