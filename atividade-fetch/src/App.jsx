@@ -1,33 +1,33 @@
 import { useEffect, useState } from "react";
 
 function App() {
-  const [usuarios, setUsuarios] = useState([]);
+  const [usuario, setUsuario] = useState(null);
 
   useEffect(() => {
-    async function buscarUsuarios() {
+    async function buscarUsuario() {
       const resposta = await fetch(
-        "https://reqres.in/api/users?page=2"
+        "https://reqres.in/api/users/5"
       );
 
       const dados = await resposta.json();
 
-      setUsuarios(dados.data);
+      setUsuario(dados.data);
     }
 
-    buscarUsuarios();
+    buscarUsuario();
   }, []);
+
+  if (usuario === null) {
+    return <h1>Carregando...</h1>;
+  }
 
   return (
     <div>
-      <h1>Exercício 3 - Usuários</h1>
+      <h1>
+        {usuario.first_name} {usuario.last_name}
+      </h1>
 
-      <ul>
-        {usuarios.map((usuario) => (
-          <li key={usuario.id}>
-            {usuario.first_name} {usuario.last_name} - {usuario.email}
-          </li>
-        ))}
-      </ul>
+      <p>{usuario.email}</p>
     </div>
   );
 }
